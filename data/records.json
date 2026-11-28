@@ -1,0 +1,56 @@
+[
+  {
+    "id": "rec-1795743243235-8cpul",
+    "date": "2026-11-27",
+    "studentName": "Guest Writer",
+    "studentEmail": "guest.student@school.edu",
+    "topicId": "enter-snow-white-world",
+    "topicTitle": "A Magic Spell to Enter Snow White's World",
+    "level": 1,
+    "nextLevel": 1,
+    "hintsUsed": 3,
+    "hintLevelsUsed": [
+      1,
+      2,
+      3
+    ],
+    "firstDraft": "I want to make a kind friend, I have a magic apple. My magic spell can shine bright.",
+    "finalText": "I want to make a kind friend. I have a magic apple. My magic spell can shine bright.",
+    "studentNote": "I changed the comma to a dot."
+  },
+  {
+    "id": "seed-1",
+    "date": "2026-11-24",
+    "studentName": "Minho (Sample Student A)",
+    "studentEmail": "minho.student@school.edu",
+    "topicId": "break-apple-curse",
+    "topicTitle": "Break the Apple Curse",
+    "level": 1,
+    "nextLevel": 2,
+    "hintsUsed": 1,
+    "hintLevelsUsed": [
+      1
+    ],
+    "firstDraft": "I want meet Snow White. I have a magic apple. My spell can open the door.",
+    "finalText": "I want to meet Snow White. I have a magic apple. My spell can open the door.",
+    "studentNote": "I added \"to\" after \"want\" to save Snow White!"
+  },
+  {
+    "id": "seed-2",
+    "date": "2026-11-25",
+    "studentName": "Sora (Sample Student B)",
+    "studentEmail": "sora.student@school.edu",
+    "topicId": "shield-of-light",
+    "topicTitle": "Shield of Light",
+    "level": 1,
+    "nextLevel": 1,
+    "hintsUsed": 2,
+    "hintLevelsUsed": [
+      1,
+      2
+    ],
+    "firstDraft": "I want to meet seven dwarfs. I have a wood wand. Spell make person kind.",
+    "finalText": "I want to meet seven dwarfs. I have a wood wand. My spell can make person kind.",
+    "studentNote": "I added \"My\" and \"can\" in the third sentence."
+  }
+]

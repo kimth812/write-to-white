@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spell Practice Arena — Write to White!</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004626',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1F5E3B',
+        'on-primary-container': '#95D5A9',
+        'primary-tint': '#EAF3E9',
+        'secondary': '#B51A1E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D93633',
+        'on-secondary-container': '#FFFBFF',
+        'secondary-tint': '#FFEDEA',
+        'tertiary': '#652931',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FEF9EF',
+        'on-background': '#1D1C16',
+        'surface': '#FEF9EF',
+        'surface-dim': '#DEDAD0',
+        'surface-bright': '#FEF9EF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3E9',
+        'surface-container': '#F2EDE3',
+        'surface-container-high': '#ECE8DE',
+        'surface-container-highest': '#E7E2D8',
+        'on-surface': '#1D1C16',
+        'surface-variant': '#DCE5DB',
+        'on-surface-variant': '#404942',
+        'outline': '#707971',
+        'outline-variant': '#C0C9BF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+        'mono': ['"Courier Prime"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Capriola&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto px-page-margin py-gutter-lg flex flex-col justify-between gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header: Home, Title, Level Badge & 5-Step Progress Bar -->
+    <header class="flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+          </button>
+
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary leading-none">Write to White!</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Spell Practice Arena</span>
+          </div>
+        </div>
+
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-primary-tint text-primary border border-outline-variant shrink-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Level 1 · CEFR A1</span>
+        </span>
+      </div>
+
+      <!-- Five-Step Progress Bar -->
+      <nav aria-label="Writing steps" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-sm grid grid-cols-5 gap-gutter-xs text-center">
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="w-6 h-6 rounded-full bg-primary-tint text-primary border border-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Plan</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="w-6 h-6 rounded-full bg-primary-tint text-primary border border-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Draft</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="w-6 h-6 rounded-full bg-secondary text-on-secondary inline-flex items-center justify-center font-label text-label-sm">3</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Hint</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface-variant inline-flex items-center justify-center font-label text-label-sm">4</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Rewrite</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface-variant inline-flex items-center justify-center font-label text-label-sm">5</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Finish</span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Arena Content -->
+    <main class="flex flex-col gap-gutter-md">
+
+      <!-- Active Quest Topic Banner -->
+      <section class="bg-primary text-on-primary rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">Quest 1 · Rescue Spell</span>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">Break the Apple Curse</h1>
+        </div>
+        <div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_fix_high</span>
+        </div>
+      </section>
+
+      <!-- Student's Spell & Highlighted Part -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Your Magic Spell</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">2 sentences</span>
+        </header>
+
+        <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md">
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+            I <mark class="bg-secondary-tint text-secondary px-1 rounded-sm">want become</mark> a hero. I need a magic apple to save Snow White.
+          </p>
+        </div>
+
+        <label for="spell-rewrite-input" class="sr-only">Rewrite your magic spell</label>
+        <textarea id="spell-rewrite-input" rows="2" placeholder="Try fixing the highlighted words here..." class="w-full rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface font-body text-body-md p-gutter-sm focus:border-primary focus:ring-primary">I want become a hero. I need a magic apple to save Snow White.</textarea>
+      </article>
+
+      <!-- Fairy Coach Feedback Card -->
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-primary text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">psychiatry</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Fairy Coach</h2>
+          </div>
+
+          <button id="korean-help-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-primary-tint text-primary border border-outline-variant hover:bg-surface-variant transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">translate</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">한국어 도움</span>
+          </button>
+        </header>
+
+        <!-- Hint Ladder Pills -->
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" data-hint-step="1" class="py-1.5 px-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm text-center">Hint 1</button>
+          <button type="button" data-hint-step="2" class="py-1.5 px-gutter-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm text-center hover:bg-surface-container-high">Hint 2</button>
+          <button type="button" data-hint-step="3" class="py-1.5 px-gutter-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm text-center hover:bg-surface-container-high">Hint 3</button>
+        </div>
+
+        <!-- Feedback Message (Praise -> Fix -> Question) -->
+        <div id="coach-message" class="bg-primary-tint rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+            <strong class="text-primary">Praise:</strong> Great! You used a magic object.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+            <strong class="text-secondary">Fix:</strong> Look at the first sentence.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+            <strong class="text-primary">Question:</strong> What word comes after &#34;want&#34;?
+          </p>
+        </div>
+
+        <p id="korean-translation" class="hidden bg-surface-container-low rounded-md p-gutter-sm font-body text-body-md text-on-surface-variant">
+          잘했어요! 마법 물건을 잘 썼네요. 첫 번째 문장을 보세요. &#34;want&#34; 다음에 어떤 단어가 올까요?
+        </p>
+
+        <footer class="flex items-center gap-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">info</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">AI can be wrong. Check your textbook or dictionary.</span>
+        </footer>
+      </article>
+    </main>
+
+    <!-- Bottom Navigation: Large Back & Next -->
+    <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+      <!-- COMPONENT: button-secondary -->
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container active:scale-95 transition-colors duration-state-change ease-state-change px-gutter-md py-3.5 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Back</span>
+      </button>
+
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary hover:bg-primary-container active:scale-95 transition-colors duration-state-change ease-state-change px-gutter-md py-3.5 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Next</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const koBtn = document.getElementById('korean-help-btn');
+      const koBox = document.getElementById('korean-translation');
+      if (koBtn && koBox) {
+        koBtn.addEventListener('click', () => {
+          const isHidden = koBox.classList.toggle('hidden');
+          koBtn.setAttribute('aria-pressed', String(!isHidden));
+        });
+      }
+
+      const hintContent = {
+        '1': {
+          praise: 'Great! You used a magic object.',
+          fix: 'Look at the first sentence.',
+          question: 'What word comes after "want"?',
+          ko: '잘했어요! 마법 물건을 잘 썼네요. 첫 번째 문장을 보세요. "want" 다음에 어떤 단어가 올까요?'
+        },
+        '2': {
+          praise: 'Good try! Your spell has a hero.',
+          fix: 'We use a small word between "want" and "become".',
+          question: 'Can you add a 2-letter word after "want"?',
+          ko: '좋은 시도예요! "want"와 "become" 사이에 짧은 단어가 필요해요. "want" 뒤에 두 글자 단어를 넣어볼까요?'
+        },
+        '3': {
+          praise: 'Nice! You are almost ready.',
+          fix: 'Look at this example: "I want to fly."',
+          question: 'How can you change "want become"?',
+          ko: '멋져요! 비슷한 예문을 볼까요? "I want to fly." 이제 "want become"을 어떻게 바꿀 수 있을까요?'
+        }
+      };
+
+      const hintBtns = document.querySelectorAll('[data-hint-step]');
+      const coachMsg = document.getElementById('coach-message');
+      hintBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const step = btn.getAttribute('data-hint-step');
+          hintBtns.forEach((b) => {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface-container', 'text-on-surface-variant');
+          });
+          btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+          btn.classList.add('bg-primary', 'text-on-primary');
+          const data = hintContent[step];
+          if (data && coachMsg) {
+            coachMsg.innerHTML =
+              '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface"><strong class="text-primary">Praise:</strong> ' + data.praise + '</p>' +
+              '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface"><strong class="text-secondary">Fix:</strong> ' + data.fix + '</p>' +
+              '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface"><strong class="text-primary">Question:</strong> ' + data.question + '</p>';
+            if (koBox) koBox.textContent = data.ko;
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

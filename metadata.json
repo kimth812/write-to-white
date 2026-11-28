@@ -1,0 +1,6 @@
+{
+  "name": "Write to White!",
+  "description": "A Snow White-themed English magic spell writing coach for elementary learners (CEFR A1) with 5-step process writing, adaptive scaffolding, and one-point AI feedback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Boogaloo", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Boogaloo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Capriola", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Courier Prime", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: #004626;
+  --color-primary-container: #1F5E3B;
+  --color-on-primary-container: #95D5A9;
+  --color-primary-tint: #EAF3E9;
+
+  --color-secondary: #B51A1E;
+  --color-secondary-container: #D93633;
+  --color-secondary-tint: #FFEDEA;
+
+  --color-surface: #FEF9EF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F8F3E9;
+  --color-surface-container: #F2EDE3;
+  --color-surface-container-highest: #E7E2D8;
+
+  --color-on-surface: #1D1C16;
+  --color-on-surface-variant: #404942;
+  --color-outline: #707971;
+  --color-outline-variant: #C0C9BF;
+
+  /* Compatibility aliases */
+  --color-parchment: #FEF9EF;
+  --color-linen: #F2EDE3;
+  --color-ink: #1D1C16;
+  --color-muted: #404942;
+  --color-hairline: #C0C9BF;
+  --color-crimson: #B51A1E;
+  --color-crimson-hover: #961418;
+  --color-forest: #004626;
+  --color-amber-mark: #FFEDEA;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #FEF9EF;
+    color: #1D1C16;
+    font-family: "Capriola", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, .font-display, .font-headline {
+    font-family: "Boogaloo", ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
