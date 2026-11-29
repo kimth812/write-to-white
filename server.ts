@@ -3,8 +3,9 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import dotenv from 'dotenv';
 import { createServer as createViteServer } from 'vite';
-import { runCoachHint, runRewriteCheck } from './api/_lib/coachCore';
-import { appendRecord, readRecords, TEACHER_EMAIL } from './api/_lib/recordsStore';
+import { runCoachHint } from './api/coach';
+import { runRewriteCheck } from './api/check-rewrite';
+import { appendRecord, readRecords, TEACHER_EMAIL } from './api/records';
 
 dotenv.config();
 
