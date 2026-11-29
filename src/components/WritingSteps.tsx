@@ -36,6 +36,7 @@ interface WritingStepsProps {
   rewriteText: string;
   onChangeRewrite: (text: string) => void;
   feedback: CoachFeedback | null;
+  activeHintLevel: HintLadderLevel;
   coachLoading: boolean;
   coachError: string | null;
   hintsUsed: number;
@@ -43,6 +44,7 @@ interface WritingStepsProps {
   onRequestHint: (hintLevel: HintLadderLevel) => void;
   rewriteCheck: RewriteCheckResult | null;
   rewriteChecking: boolean;
+  rewriteCheckError: string | null;
   onCheckRewrite: () => void;
   studentNote: string;
   onChangeStudentNote: (note: string) => void;
@@ -89,6 +91,7 @@ export const WritingSteps: React.FC<WritingStepsProps> = ({
   rewriteText,
   onChangeRewrite,
   feedback,
+  activeHintLevel,
   coachLoading,
   coachError,
   hintsUsed,
@@ -96,6 +99,7 @@ export const WritingSteps: React.FC<WritingStepsProps> = ({
   onRequestHint,
   rewriteCheck,
   rewriteChecking,
+  rewriteCheckError,
   onCheckRewrite,
   studentNote,
   onChangeStudentNote,
@@ -399,7 +403,7 @@ export const WritingSteps: React.FC<WritingStepsProps> = ({
                 {/* Hint Ladder Tabs (1, 2, 3) */}
                 <div className="grid grid-cols-3 gap-1.5">
                   {([1, 2, 3] as HintLadderLevel[]).map((hl) => {
-                    const active = (feedback?.hintLevel || 1) === hl;
+                    const active = activeHintLevel === hl;
                     return (
                       <button
                         key={hl}
@@ -426,8 +430,22 @@ export const WritingSteps: React.FC<WritingStepsProps> = ({
                 )}
 
                 {coachError && !coachLoading && (
-                  <div className="bg-secondary-tint border border-secondary/30 rounded-md p-3.5 text-sm text-secondary">
-                    {coachError}
+                  <div
+                    role="alert"
+                    className="bg-secondary-tint border border-secondary/30 rounded-md p-4 space-y-2.5"
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <AlertTriangle className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
+                      <p className="text-sm text-secondary">{coachError}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onRequestHint(activeHintLevel)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-secondary hover:bg-secondary-container rounded-full transition-colors"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                      <span>Try Hint {activeHintLevel} Again</span>
+                    </button>
                   </div>
                 )}
 
@@ -554,6 +572,26 @@ export const WritingSteps: React.FC<WritingStepsProps> = ({
             >
               <AlertTriangle className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
               <p className="text-xs sm:text-sm text-secondary">{rewritePrivacy.message}</p>
+            </div>
+          )}
+
+          {rewriteCheckError && !rewriteChecking && (
+            <div
+              role="alert"
+              className="bg-secondary-tint border border-secondary/30 rounded-md p-4 flex flex-wrap items-center justify-between gap-3"
+            >
+              <div className="flex items-start gap-2.5">
+                <AlertTriangle className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
+                <p className="text-xs sm:text-sm text-secondary">{rewriteCheckError}</p>
+              </div>
+              <button
+                type="button"
+                onClick={onCheckRewrite}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-secondary hover:bg-secondary-container rounded-full transition-colors"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>Try Again</span>
+              </button>
             </div>
           )}
 

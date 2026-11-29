@@ -11,6 +11,7 @@ import {
 } from './types';
 import { SPELL_TOPICS, TEACHER_EMAIL } from './data/topics';
 import { detectPersonalInfo } from './utils/privacyGuard';
+import { requestJson } from './utils/apiClient';
 import { StartScreen } from './components/StartScreen';
 import { StepHeader } from './components/StepHeader';
 import { WritingSteps } from './components/WritingSteps';
@@ -52,6 +53,7 @@ export default function App() {
 
   // AI Coach & Hint Ladder state
   const [feedback, setFeedback] = useState<CoachFeedback | null>(null);
+  const [activeHintLevel, setActiveHintLevel] = useState<HintLadderLevel>(1);
   const [coachLoading, setCoachLoading] = useState(false);
   const [coachError, setCoachError] = useState<string | null>(null);
   const [hintLevelsUsed, setHintLevelsUsed] = useState<HintLadderLevel[]>([]);
@@ -60,6 +62,7 @@ export default function App() {
   // Rewrite Check state
   const [rewriteCheck, setRewriteCheck] = useState<RewriteCheckResult | null>(null);
   const [rewriteChecking, setRewriteChecking] = useState(false);
+  const [rewriteCheckError, setRewriteCheckError] = useState<string | null>(null);
   const [hadFailedRewriteCheck, setHadFailedRewriteCheck] = useState(false);
 
   // Save & Records state
@@ -99,11 +102,9 @@ export default function App() {
     setRecordsLoading(true);
     setRecordsError(null);
     try {
-      const res = await fetch(`/api/records?email=${encodeURIComponent(email)}`);
-      if (!res.ok) {
-        throw new Error('Could not load saved records.');
-      }
-      const data = await res.json();
+      const data = await requestJson<{ records?: LearningRecord[] }>(
+        `/api/records?email=${encodeURIComponent(email)}`
+      );
       setRecords(Array.isArray(data.records) ? data.records : []);
     } catch (err) {
       setRecordsError(err instanceof Error ? err.message : 'Failed to load records.');
@@ -147,10 +148,12 @@ export default function App() {
     setRewriteText('');
     setStudentNote('');
     setFeedback(null);
+    setActiveHintLevel(1);
     setCoachError(null);
     setHintLevelsUsed([]);
     setLastCoachedDraft('');
     setRewriteCheck(null);
+    setRewriteCheckError(null);
     setHadFailedRewriteCheck(false);
     setIsSaved(false);
     setSaveError(null);
@@ -174,12 +177,12 @@ export default function App() {
       return;
     }
 
+    setActiveHintLevel(hintLevel);
     setCoachLoading(true);
     setCoachError(null);
     try {
-      const res = await fetch('/api/coach', {
+      const data = await requestJson<CoachFeedback>('/api/coach', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           draftText: sourceDraft,
           topicTitle: selectedTopic.title,
@@ -189,11 +192,7 @@ export default function App() {
           planChoices,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.message || 'Could not get hint.');
-      }
-      setFeedback(data as CoachFeedback);
+      setFeedback(data);
       setLastCoachedDraft(sourceDraft);
       setHintLevelsUsed((prev) => (prev.includes(hintLevel) ? prev : [...prev, hintLevel]));
     } catch (err) {
@@ -208,10 +207,10 @@ export default function App() {
     if (privacy.hasPersonalInfo) return;
 
     setRewriteChecking(true);
+    setRewriteCheckError(null);
     try {
-      const res = await fetch('/api/check-rewrite', {
+      const data = await requestJson<RewriteCheckResult>('/api/check-rewrite', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           firstDraft: draftText,
           rewrittenText: rewriteText,
@@ -220,23 +219,14 @@ export default function App() {
           highlightedText: feedback?.highlightedText || '',
         }),
       });
-      const data = (await res.json()) as RewriteCheckResult;
       setRewriteCheck(data);
       if (!data.fixed) {
         setHadFailedRewriteCheck(true);
       }
-    } catch {
-      const changed = rewriteText.trim().toLowerCase() !== draftText.trim().toLowerCase();
-      setRewriteCheck({
-        fixed: changed,
-        message: changed
-          ? 'Nice work improving your spell!'
-          : 'Try changing the highlighted part a little more.',
-        koreanMessage: changed
-          ? '멋지게 주문을 다듬었어요!'
-          : '강조된 부분을 조금 더 고쳐 볼까요?',
-        usedFallback: true,
-      });
+    } catch (err) {
+      setRewriteCheckError(
+        err instanceof Error ? err.message : 'Could not check your rewrite right now.'
+      );
     } finally {
       setRewriteChecking(false);
     }
@@ -287,9 +277,8 @@ export default function App() {
     setIsSaving(true);
     setSaveError(null);
     try {
-      const res = await fetch('/api/records', {
+      await requestJson<{ record: LearningRecord }>('/api/records', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           date: new Date().toISOString().slice(0, 10),
           studentName: activeUser.name,
@@ -305,9 +294,6 @@ export default function App() {
           studentNote: studentNote.trim() || 'I improved my magic spell.',
         }),
       });
-      if (!res.ok) {
-        throw new Error('Could not save your record.');
-      }
       setIsSaved(true);
       setCurrentLevel(nextLevel);
       localStorage.setItem(STORAGE_LEVEL_KEY, String(nextLevel));
@@ -440,6 +426,7 @@ export default function App() {
             rewriteText={rewriteText}
             onChangeRewrite={setRewriteText}
             feedback={feedback}
+            activeHintLevel={activeHintLevel}
             coachLoading={coachLoading}
             coachError={coachError}
             hintsUsed={hintLevelsUsed.length}
@@ -447,6 +434,7 @@ export default function App() {
             onRequestHint={(hl) => requestCoachHint(hl, draftText)}
             rewriteCheck={rewriteCheck}
             rewriteChecking={rewriteChecking}
+            rewriteCheckError={rewriteCheckError}
             onCheckRewrite={handleCheckRewrite}
             studentNote={studentNote}
             onChangeStudentNote={setStudentNote}
